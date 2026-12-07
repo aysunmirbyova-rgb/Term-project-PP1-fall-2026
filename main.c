@@ -15,8 +15,13 @@ int main(void)
     {
         {{"Aysun Amirbayova"},{26,6,2007},27014, 3.07, "Computer engineering", 2029},
         {{"Ali Aliyev"},{23,11,2008},28074, 3.47, "Information technologies", 2030},
+        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.27, "Computer engineering", 2029},
+        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.00, "Computer engineering", 2029},
+        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.87, "Computer engineering", 2029},
+        {{"Nigar Aliyev"},{26,6,2007},27014, 3.57, "Computer engineering", 2029}
 
     };
+    int count=6;
     int count_of_students=2;
     while (wrong_input_number_detector(number)==0)
     {
@@ -55,7 +60,7 @@ int main(void)
         }
         else if (number==6)
         {
-
+            sorting_students_based_on_GPA(ADA,count);
         }
         else if (number==7)
         {
