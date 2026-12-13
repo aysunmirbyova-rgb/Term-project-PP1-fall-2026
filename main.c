@@ -1,77 +1,86 @@
 /*
     This project is about "Student management"
 */
+#include <stdlib.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <string.h>
 #include "functions.h"
-
-int main(void)
+int main(int argc,char *argv[])
 {
+    FILE *f=fopen("Student_data.txt","a");
+    if (f == NULL) 
+    {
+        printf("Cannot open Student_data.txt\n");
+        return 1;
+    }
+    fclose(f);
     welcome();
     int number;
     scanf("%d",&number);
-    Student ADA[1000]=
+    Menu_options menu_number;
+    int max_possible_student_num=5000;
+    Student *ADA=malloc(max_possible_student_num*sizeof(Student));
+    add_students_from_file_to_ADA(ADA,"Student_data.txt",max_possible_student_num);
+    if (ADA==NULL)
     {
-        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.07, "Computer engineering", 2029},
-        {{"Ali Aliyev"},{23,11,2008},28074, 3.47, "Information technologies", 2030},
-        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.27, "Computer engineering", 2029},
-        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.00, "Computer engineering", 2029},
-        {{"Aysun Amirbayova"},{26,6,2007},27014, 3.87, "Computer engineering", 2029},
-        {{"Nigar Aliyev"},{26,6,2007},27014, 3.57, "Computer engineering", 2029}
-
-    };
-    int count=6;
-    int count_of_students=2;
+        printf("No memory\n");
+        return 1;
+    }
     while (wrong_input_number_detector(number)==0)
     {
         scanf("%d",&number);
     }
-    while (number!=0)
+    menu_number=number;
+    while (menu_number!=exiting)
     {
-        if (number==1)
+        if (number==list_with_filter)
         {
             
         }
-        else if (number==2)
+        else if (number==edit)
         {
 
         }
-        else if (number==3)
+        else if (number==delete)
         {
                 
         }
-        else if (number==4)
+        else if (number==search)
         {
-            int wanted_id;
             printf("Enter ID of the student(press 0 to exit): ");
+            int wanted_id;
             scanf("%d",&wanted_id);
             while (wanted_id!=0)
             {
-                show_student_item (ADA,wanted_id,count_of_students);
-                printf("Enter ID of the student(press 0 to exit): ");
+                show_student_item (ADA,wanted_id,max_possible_student_num);
+                printf("Enter ID of the student (press 0 to exit): ");
                 scanf("%d",&wanted_id);
             }
             
         }
-        else if (number==5)
+        else if (number==show_num_students)
         {
-            printf("%d",count_of_students);
+            printf("%d student is registered\n",number_of_all_students(max_possible_student_num));
+        
         }
-        else if (number==6)
+        else if (number==sorting_students)
         {
-            sorting_students_based_on_GPA(ADA,count);
+            sorting_students_based_on_GPA(ADA,number_of_all_students(max_possible_student_num));
         }
-        else if (number==7)
+        else if (number==adding_student)
         {
-
+            add_student(ADA,max_possible_student_num);
         }
         printf("Enter number here: ");
         scanf("%d",&number);
         while (wrong_input_number_detector(number)==0)
         {
-            scanf("%d students are enrolled\n",&number);
+            scanf("%d",&number);
         }
+        menu_number=number;
     }
     printf("The service is finished.");
+    free(ADA);
+    return 0;
 }
